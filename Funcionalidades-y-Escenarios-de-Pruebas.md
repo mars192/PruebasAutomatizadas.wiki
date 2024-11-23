@@ -1,3 +1,0 @@
-# Funcionalidades
-
-# Escenarios de prueba
