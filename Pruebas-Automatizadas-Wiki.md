@@ -1,1 +1,3 @@
-Welcome to the PruebasAutomatizadas wiki!
+# Funcionalidades
+
+# Escenarios de prueba
