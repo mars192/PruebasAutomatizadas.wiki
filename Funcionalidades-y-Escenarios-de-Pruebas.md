@@ -3,22 +3,20 @@
 |-----------|-----------|-----------|-----------|
 | F01 | InternalTags | Permite gestionar los tags internos dentro del sistema, los cuales son usados posteriormente para categorizar las publicaciones.  | F01_E1, F01_E2, F01_E3, F01_E4, F01_E5, F01_E6, F01_E7, F01_E8 |
 | F02 | SignUp | Permite gestionar las suscripciones a los sitios publicados | F02_E1, F02_E2 |
-| F03 | Views | Permite gestionar y organizar las vista para personalizar los filtros en las publicaciones | F03_E1, F03_E2 |
+| F03 | Views | Permite gestionar y organizar las vista para personalizar las búsquedas en las publicaciones | F03_E1, F03_E2 |
 
 # Escenarios de prueba
 | Indicador | Nombre | Funcionalidad | Descripción |
 |-----------|-----------|-----------|-----------|
-| F01_E1 | Crear tag interno con datos completos | F01_InternalTags | Creación de tags internos con datos completos. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Internal Tags_<br>2. Ingresar la información<br>3. Guardar y validar tag guardado correctamente |
-| F01_E2 | Crear tag interno con datos completos y descripción larga | F01_InternalTags | Creación de tags internos con datos correctos y descripción larga, en donde arroja un error debido a que la descripción cuenta con más de 500 caracteres. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Internal Tags_<br>2. Ingresar la información<br>3. Guardar y validar error debido a que la descripción tiene más de 500 caracteres |
-| F01_E3 | Crear tag interno con datos incompletos | F01_InternalTags | Creación de tags internos con datos incompletos, en donde arroja un error debido a que, para crear un tag, es necesario ingresar el nombre. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Internal Tags_<br>2. Ingresar la información de slug y descripción<br>3. Guardar y validar error debido a que el nombre es un campo obligatorio |
+| F01_E1 | Crear tag interno con datos completos | F01_InternalTags | Creación de tags internos con datos completos. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Internal Tags_ y dar clic sobre el botón _Create a new tag_<br>2. Ingresar la información<br>3. Guardar y validar tag creado correctamente |
+| F01_E2 | Crear tag interno con datos completos y descripción larga | F01_InternalTags | Creación de tags internos con datos completos y descripción larga, en donde arroja un error debido a que la descripción cuenta con más de 500 caracteres. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Internal Tags_ y dar clic sobre el botón _Create a new tag_<br>2. Ingresar la información<br>3. Guardar y validar error debido a que la descripción tiene más de 500 caracteres |
+| F01_E3 | Crear tag interno con datos incompletos | F01_InternalTags | Creación de tags internos con datos incompletos, en donde arroja un error debido a que, para crear un tag, es necesario ingresar el nombre. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Internal Tags_ y dar clic sobre el botón _Create a new tag_<br>2. Ingresar la información de slug y descripción<br>3. Guardar y validar error debido a que el nombre es un campo obligatorio |
 | F01_E4 | Consultar tag creado | F01_InternalTags | Consulta de tags internos creados previamente. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Internal Tags_<br>2. Verificar que la pestaña cuenta con los tags creados previamente |
-| F01_E5 |  | F01_InternalTags |  |
-| F01_E6 |  | F01_InternalTags |  |
-| F01_E7 |  | F01_InternalTags |  |
-| F01_E8 |  | F01_InternalTags |  |
-| F02_E1 |  | F02_SignUp |  |
-| F02_E2 |  | F02_SignUp |  |
-| F02_E3 |  | F02_SignUp |  |
-| F03_E1 |  | F03_Views |  |
-| F03_E2 |  | F03_Views |  |
-| F03_E3 |  | F03_Views |  |
+| F01_E5 | E5-Modificar tag con datos completos | F01_InternalTags | Modificación de tags con datos completos. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Public Tags_ y seleccionar un tag para modificar<br>2. Ingresar la información<br>3. Guardar y validar tag modificado correctamente |
+| F01_E6 | E6-Modificar tag con datos completos y descripción larga | F01_InternalTags | Modificación de tags con datos completos y descripción larga, en donde arroja un error debido a que la descripción cuenta con más de 500 caracteres. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Public Tags_ y seleccionar un tag para modificar<br>2. Ingresar la información<br>3. Guardar y validar error debido a que la descripción tiene más de 500 caracteres |
+| F01_E7 | E7-Modificar tag interno con datos incompletos | F01_InternalTags | Modificación de tags con datos incompletos, en donde arroja un error debido a que, para modificar un tag, es necesario ingresar el nombre. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Public Tags_ y seleccionar un tag para modificar<br>2. Ingresar la información de slug y descripción<br>3. Guardar y validar error debido a que el nombre es un campo obligatorio |
+| F01_E8 | E8-Consultar tag modificado | F01_InternalTags | Visualización de tag antes de guardarlo. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Public Tags_ y seleccionar un tag para modificar<br>2. Dar clic sobre el enlace _View Tag_<br>3. Verificar que la ventana emergente cuenta con la información del tag |
+| F02_E1 | Suscribirse al sitio con correo incorrecto | F02_SignUp | Se ingresa correo electrónico inválido al intentar suscribirse a un sitio. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña del sitio<br>2. Ingresar email incorrecto<br>3. Clic en el botón _Suscribe_<br>4. Verificar error por correo incorrecto |
+| F02_E2 | Suscribirse al sitio con correo correcto | F02_SignUp | Se ingresa correo electrónico válido para suscribirse a un sitio. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña del sitio<br>2. Ingresar email correcto<br>3. Clic en el botón _Suscribe_<br>4. Verificar mensaje de suscripción exitosa |
+| F03_E1 | Crear vista | F03_Views | Se crea una vista para personalizar las búsquedas sobre las publicaciones. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña _Views_ y dar clic sobre el botón de _Save as view..._<br>2. Ingresar el nombre de la vista<br>3. Clic en el botón _Save_ y verificar mensaje de creación exitosa |
+| F03_E2 | Crear vista interno con nombre largo | F03_Views | Se crea una vista con nombre largo para personalizar las búsquedas sobre las publicaciones. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña _Views_ y dar clic sobre el botón de _Save as view..._<br>2. Ingresar el nombre de la vista<br>3. Clic en el botón _Save_ y verificar mensaje de creación exitosa |
