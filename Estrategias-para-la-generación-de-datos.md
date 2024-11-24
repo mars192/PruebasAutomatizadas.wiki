@@ -1,17 +1,17 @@
 ## A-priori
 Esta estrategia permite tener un control sobre los datos usados en la ejecución de los casos de prueba. Así mismo, permite cargar los datos al inicio de la ejecución de las pruebas.
 
-### Ventajas
+#### Ventajas
 * Se tiene un control sobre los datos que se están ingresando en las pruebas
 * Se forza las ejecuciones con datos que se sabe que van a generar tanto resultados exitosos como no exitosos.
 
-### Desventajas
+#### Desventajas
 * Se necesita una preparación de los casos de prueba, lo cual, para escenarios complejos, puede tomar demasiado tiempo.
 * Al no tener aleatoriedad, puede que no se cubran los casos de una forma completa, lo cual conlleva a que no se identifiquen algunos errores el sistema.
-* Al guardar el archivo en la ruta de cypress, requiere tenerse en cuenta al momento de realizar el dimensionamiesto de la máquina en la que se están ejecutando las pruebas.
+* Al ser necesario guardar el archivo en la ruta de cypress, requiere que sea tenido en cuenta al momento de realizar el presupuesto de los recursos computacionales de la máquina en la que se ejecuten las pruebas.
 
-### Ejemplo
-Para el caso de este ejemplo, se toma la configuración realizada en el escenario de prueba: **F01_E1-Crear tag interno con datos completos**. En donde es requerido un archivo _.json_ con la siguiente estructura.
+#### Ejemplo
+Para el caso de este ejemplo, se toma la configuración realizada en el escenario de prueba **F01_E1-Crear tag interno con datos completos**. En donde es requerido un archivo _.json_ con la siguiente estructura.
 
 ```
 [
@@ -80,8 +80,67 @@ Luego de esto, en cada escenario, se recorre el archivo y se prueba con cada uno
 Esto nos da como resultado, una ejecución por cada registro presente en el archivo.
 
 ## Aleatorio
-Esta estrategia permite, por medio de una librería como `faker.js`, generar datos necesarios de forma aleatoria para los escenarios de pruebas.
+Esta estrategia permite, por medio de la librería `faker.js`, generar los datos necesarios de forma aleatoria para los escenarios de pruebas.
 
+#### Ventajas
+* No se requiere almacenamiento en la máquina en la que se ejecutan las pruebas.
+* Es posible probar con una gran cantidad de datos distintos
+* Facilidad en la instalación y uso de la librería `faker.js`
 
+#### Desventajas
+* Dependencia de librería de terceros. Se pueden presentar cambios en el desarrollo o incluso ser descontinuada.
+* Para casos de prueba complejos, puede requerir un mayor consumo de recursos.
+* Puede generar falsos positivos, esto debido a que no se tiene un control de los datos que se están ingresando.
+
+#### Ejemplo
+Para el caso de este ejemplo, se toma la configuración realizada en el escenario de prueba **F01_E1-Crear tag interno con datos completos**.
+
+Inicialmente se debe instalar la librería `faker.js` con el siguiente comando.
+```
+npm install @faker-js/faker --save-dev
+```
+
+Luego de esto, importar la librería en el del archivo `cy.js` correspondiente.
+```
+import { faker } from '@faker-js/faker';
+```
+
+Finalmente, configurar el número de ejecuciones que se realizarán y usar de la librería para generar los datos a escribir en cada ejecución.
+ 
+```
+  const numCasos = 5;
+
+  it('F01_E1-Crear tag interno con datos completos', function () {
+    var count = 0;
+    for (let i = 0; i < numCasos; i++) {
+      count++;
+      const name = faker.animal.dog(); //Se genera un nombre de animal diferente en cada iteración
+      const slug = faker.animal.type(); //Se genera un tipo de animal diferente en cada iteración
+      const description = name + " - " + slug + ": " + faker.lorem.paragraph();
+
+      tags.clickTagsLink();
+      tags.clickInternalTagsLink();
+      cy.screenshot('aleatorio/F01/E1-Crear tag interno con datos completos. Ejecución: ' + count + '. Paso 1')
+
+      tags.clickCreateNewTag();
+      tags.typeName(name);
+      tags.typeSlug(slug);
+      tags.typeDescription(description);
+      cy.screenshot('aleatorio/F01/E1-Crear tag interno con datos completos. Ejecución: ' + count + '. Paso 2')
+
+      tags.clickSave();
+      tags.verifyConfirmation('Saved');
+      cy.screenshot('aleatorio/F01/E1-Crear tag interno con datos completos. Ejecución: ' + count + '. Resultado')
+      cy.visit('/')
+      cy.wait(1000);
+    }
+  })
+```
+Esto nos da como resultado, que en cada ejecución se ingresan datos aleatorios.
 
 ## Pseudo aleatorio
+
+#### Ejemplo
+Para el caso de este ejemplo, se toma la configuración realizada en el escenario de prueba **F01_E1-Crear tag interno con datos completos**. Para el cual, previamente se creó un _schema_ y un API en la herramienta `Mockaroo`. 
+
+Luego de esto, en el método `beforeEach()` del archivo `cy.js` correspondiente, se debe acceder al API para guardar su resultado en un archivo en la ruta 
