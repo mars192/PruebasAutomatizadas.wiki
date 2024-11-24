@@ -1,16 +1,16 @@
 ## A-priori
 Esta estrategia permite cargar los datos al inicio de la ejecución de las pruebas. Así mismo, permite tener un control sobre los datos usados en la ejecución de los casos de prueba.
 
-#### Ventajas
+### Ventajas
 * Se tiene un control sobre los datos que se están ingresando en las pruebas
-* Se forza las ejecuciones con datos que se sabe que van a generar tanto resultados exitosos como no exitosos
+* Se forzan las ejecuciones con datos que se sabe que van a generar tanto resultados exitosos como no exitosos
 
-#### Desventajas
+### Desventajas
 * Se necesita una preparación de los casos de prueba, lo cual, para escenarios complejos, puede tomar demasiado tiempo
 * Al no tener aleatoriedad, puede que no se cubran los casos de una forma completa, lo cual conlleva a que no se identifiquen algunos errores el sistema
 * Dado que los datos deben almacenarse en la máquina donde se ejecutan las pruebas, es importante considerar este factor al estimar los recursos computacionales necesarios
 
-#### Ejemplo
+### Ejemplo
 Para el caso de este ejemplo, se toma la configuración realizada en el escenario de prueba **F01_E1-Crear tag interno con datos completos**. En donde es requerido un archivo `.json` con la siguiente estructura.
 
 ```
@@ -82,18 +82,18 @@ Esto nos da como resultado, una ejecución por cada registro presente en el arch
 ## Aleatorio
 Esta estrategia permite, por medio de la librería `faker.js`, generar los datos necesarios, de forma aleatoria, para los escenarios de pruebas.
 
-#### Ventajas
+### Ventajas
 * No se requiere almacenamiento de datos en la máquina en la que se ejecutan las pruebas.
 * Es posible probar con una gran cantidad de datos distintos
 * Facilidad en la instalación y uso de la librería `faker.js`
 * Se puede configurar los campos dependiendo de las restricciones que tenga la aplicación, por ejemplo, formato de email, datos numéricos, cantidad de caracteres, etc.
 
-#### Desventajas
+### Desventajas
 * Dependencia de librería de terceros. Se pueden presentar cambios en el desarrollo o incluso ser descontinuada.
 * Para casos de prueba complejos, puede requerir un mayor consumo de recursos.
-* Puede generar falsos positivos, esto debido a que no se tiene un control de los datos que se están ingresando.
+* Puede generar falsos positivos, esto debido a que no se tiene un control preciso de los datos que se están ingresando.
 
-#### Ejemplo
+### Ejemplo
 Para el caso de este ejemplo, se toma la configuración realizada en el escenario de prueba **F01_E1-Crear tag interno con datos completos**.
 
 Inicialmente se debe instalar la librería `faker.js` con el siguiente comando.
@@ -142,16 +142,16 @@ Esto nos da como resultado, que en cada ejecución se ingresan datos aleatorios.
 ## Pseudo aleatorio
 Con el uso de esta estrategia se optimiza la generación de datos de una forma aleatorio, para posteriormente cargarlos al iniciar la ejecución del conjunto de pruebas.
 
-#### Ventajas
+### Ventajas
 * Reduce tiempos en la generación de datos de pruebas
 * Fácil de configurar para generar una gran cantidad de registros
 * Se puede configurar los campos dependiendo de las restricciones que tenga la aplicación, por ejemplo, formato de email, datos numéricos, cantidad de caracteres, etc.
 
-#### Desventajas
+### Desventajas
 * Dado que los datos deben almacenarse en la máquina donde se ejecutan las pruebas, es importante considerar este factor al estimar los recursos computacionales necesarios
-* Puede generar falsos positivos, esto debido a que no se tiene un control de los datos que se están ingresando.
+* Puede generar falsos positivos, esto debido a que no se tiene un control preciso de los datos que se están ingresando.
 
-#### Ejemplo
+### Ejemplo
 Para el caso de este ejemplo, se toma la configuración realizada en el escenario de prueba **F01_E1-Crear tag interno con datos completos**. Para el cual, previamente se creó un _schema_ y un API en la herramienta `Mockaroo`. 
 
 Luego de esto, en el método `before()` del archivo `cy.js` correspondiente, se debe acceder al API para guardar su resultado en un archivo `.json` en la ruta `cypress/fixtures`. 
