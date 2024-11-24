@@ -1,11 +1,11 @@
-# Funcionalidades
+## Funcionalidades
 | Indicador | Nombre | Descripción | Escenarios de prueba |
 |-----------|-----------|-----------|-----------|
 | F01 | InternalTags | Permite gestionar los tags internos dentro del sistema, los cuales son usados posteriormente para categorizar las publicaciones.  | F01_E1, F01_E2, F01_E3, F01_E4, F01_E5, F01_E6, F01_E7, F01_E8 |
 | F02 | SignUp | Permite gestionar las suscripciones a los sitios publicados | F02_E1, F02_E2 |
 | F03 | Views | Permite gestionar y organizar las vista para personalizar las búsquedas en las publicaciones | F03_E1, F03_E2 |
 
-# Escenarios de prueba
+## Escenarios de prueba
 | Indicador | Nombre | Funcionalidad | Descripción |
 |-----------|-----------|-----------|-----------|
 | F01_E1 | Crear tag interno con datos completos | F01_InternalTags | Creación de tags internos con datos completos. Para esto se ejecutan los pasos:<br><br>1. Acceder a la pestaña de _Internal Tags_ y dar clic sobre el botón _Create a new tag_<br>2. Ingresar la información<br>3. Guardar y validar tag creado correctamente |
