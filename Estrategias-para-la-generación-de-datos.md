@@ -8,10 +8,10 @@ Esta estrategia permite tener un control sobre los datos usados en la ejecución
 #### Desventajas
 * Se necesita una preparación de los casos de prueba, lo cual, para escenarios complejos, puede tomar demasiado tiempo.
 * Al no tener aleatoriedad, puede que no se cubran los casos de una forma completa, lo cual conlleva a que no se identifiquen algunos errores el sistema.
-* Al ser necesario guardar el archivo en la ruta de cypress, requiere que sea tenido en cuenta al momento de realizar el presupuesto de los recursos computacionales de la máquina en la que se ejecuten las pruebas.
+* Dado que los datos deben almacenarse en la máquina donde se ejecutan las pruebas, es importante considerar este factor al estimar los recursos computacionales necesarios
 
 #### Ejemplo
-Para el caso de este ejemplo, se toma la configuración realizada en el escenario de prueba **F01_E1-Crear tag interno con datos completos**. En donde es requerido un archivo _.json_ con la siguiente estructura.
+Para el caso de este ejemplo, se toma la configuración realizada en el escenario de prueba **F01_E1-Crear tag interno con datos completos**. En donde es requerido un archivo `.json` con la siguiente estructura.
 
 ```
 [
@@ -39,7 +39,7 @@ Para el caso de este ejemplo, se toma la configuración realizada en el escenari
 ]
 ```
 
-El archivo puede ser generado con una herramienta como `Mockaroo` en donde, al momento de crear el _schema_, se especifica las características de cada uno de los campos y la cantidad de registros que tendrá el archivo. Luego de esto, se debe guardar el archivo en la carpeta `cypress/fixtures`
+El archivo puede ser generado con una herramienta como `Mockaroo` en donde, al momento de crear el _schema_, se especifica las características de cada uno de los campos y la cantidad de registros que tendrá el archivo. Luego de esto, se debe guardar el archivo en la carpeta `cypress/fixtures`.
 
 En el método `beforeEach()` del archivo `cy.js` correspondiente se debe hacer el llamado al archivo que contiene los datos.
 ```
@@ -139,8 +139,73 @@ Finalmente, configurar el número de ejecuciones que se realizarán y usar de la
 Esto nos da como resultado, que en cada ejecución se ingresan datos aleatorios.
 
 ## Pseudo aleatorio
+Con el uso de esta estrategia se optimiza la generación de datos de una forma aleatorio, para posteriormente cargarlos al iniciar la ejecución del conjunto de pruebas.
+
+#### Ventajas
+* Reduce tiempos en la generación de datos de pruebas
+* Fácil de configurar para generar una gran cantidad de registros
+
+#### Desventajas
+* Dado que los datos deben almacenarse en la máquina donde se ejecutan las pruebas, es importante considerar este factor al estimar los recursos computacionales necesarios
+* Puede generar falsos positivos, esto debido a que no se tiene un control de los datos que se están ingresando.
 
 #### Ejemplo
 Para el caso de este ejemplo, se toma la configuración realizada en el escenario de prueba **F01_E1-Crear tag interno con datos completos**. Para el cual, previamente se creó un _schema_ y un API en la herramienta `Mockaroo`. 
 
-Luego de esto, en el método `beforeEach()` del archivo `cy.js` correspondiente, se debe acceder al API para guardar su resultado en un archivo en la ruta 
+Luego de esto, en el método `before()` del archivo `cy.js` correspondiente, se debe acceder al API para guardar su resultado en un archivo `.json` en la ruta `cypress/fixtures`. 
+
+```
+  before(() => {
+    cy.request('https://my.api.mockaroo.com/tags_schema.json?key=83de8ac0')
+      .then((response) => {
+        cy.writeFile('cypress/fixtures/tagsMockaroo.json', response.body);
+      });
+
+    cy.request('https://my.api.mockaroo.com/tags_categories_schema.json?key=83de8ac0')
+      .then((response) => {
+        cy.writeFile('cypress/fixtures/tagsDescriptionMockaroo.json', response.body);
+      });
+  });
+```
+
+El archivo generado se almacena en la carpeta `cypress/fixtures`. Para posteriormente, en el método `beforeEach()` acceder a dicho archivo que contiene los datos.
+```
+  beforeEach(() => {
+    cy.fixture('tagsMockaroo').then((data) => {
+      tagData = data;
+    });
+
+    cy.fixture('tagsDescruptionMockaroo').then((dataCategory) => {
+      tagsCategories = dataCategory;
+    });
+  });
+```
+Luego de esto, en cada escenario, se recorre el archivo y se prueba con cada uno de los registros.
+```
+  it('F01_E1-Crear tag interno con datos completos', () => {
+    var count = 0;
+    tagData.forEach((data) => {
+      count++;
+      const randomIndex = random(tagsCategories.length - 1);
+      const category = tagsCategories[randomIndex];
+
+      tags.clickTagsLink();
+      tags.clickInternalTagsLink();
+      cy.screenshot('pseudo/F01/E1-Crear tag interno con datos completos. Ejecución: ' + count + '. Paso 1')
+
+      tags.clickCreateNewTag();
+      tags.typeName(`${randomIndex} - ${category.category} - ${data.name}`);
+      tags.typeSlug(`${data.slug} - ${category.category}`);
+      tags.typeDescription(data.description);
+      cy.screenshot('pseudo/F01/E1-Crear tag interno con datos completos. Ejecución: ' + count + '. Paso 2')
+
+      tags.clickSave();
+      tags.verifyConfirmation('Saved');
+      cy.screenshot('pseudo/F01/E1-Crear tag interno con datos completos. Ejecución: ' + count + '. Resultado')
+
+      cy.visit('/')
+      cy.wait(1000);
+    });
+  });
+```
+Adicionalmente, en este ejemplo se utilizó el método `random()` para hacer una combinación entre los datos obtenidos.
