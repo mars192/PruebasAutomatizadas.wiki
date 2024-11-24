@@ -145,6 +145,7 @@ Con el uso de esta estrategia se optimiza la generación de datos de una forma a
 #### Ventajas
 * Reduce tiempos en la generación de datos de pruebas
 * Fácil de configurar para generar una gran cantidad de registros
+* Se puede configurar los campos dependiendo de las restricciones que tenga la aplicación, por ejemplo, formato de email, datos numéricos, cantidad de caracteres, etc.
 
 #### Desventajas
 * Dado que los datos deben almacenarse en la máquina donde se ejecutan las pruebas, es importante considerar este factor al estimar los recursos computacionales necesarios
