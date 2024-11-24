@@ -1,13 +1,13 @@
 ## A-priori
-Esta estrategia permite tener un control sobre los datos usados en la ejecución de los casos de prueba. Así mismo, permite cargar los datos al inicio de la ejecución de las pruebas.
+Esta estrategia permite cargar los datos al inicio de la ejecución de las pruebas. Así mismo, permite tener un control sobre los datos usados en la ejecución de los casos de prueba.
 
 #### Ventajas
 * Se tiene un control sobre los datos que se están ingresando en las pruebas
-* Se forza las ejecuciones con datos que se sabe que van a generar tanto resultados exitosos como no exitosos.
+* Se forza las ejecuciones con datos que se sabe que van a generar tanto resultados exitosos como no exitosos
 
 #### Desventajas
-* Se necesita una preparación de los casos de prueba, lo cual, para escenarios complejos, puede tomar demasiado tiempo.
-* Al no tener aleatoriedad, puede que no se cubran los casos de una forma completa, lo cual conlleva a que no se identifiquen algunos errores el sistema.
+* Se necesita una preparación de los casos de prueba, lo cual, para escenarios complejos, puede tomar demasiado tiempo
+* Al no tener aleatoriedad, puede que no se cubran los casos de una forma completa, lo cual conlleva a que no se identifiquen algunos errores el sistema
 * Dado que los datos deben almacenarse en la máquina donde se ejecutan las pruebas, es importante considerar este factor al estimar los recursos computacionales necesarios
 
 #### Ejemplo
@@ -39,7 +39,7 @@ Para el caso de este ejemplo, se toma la configuración realizada en el escenari
 ]
 ```
 
-El archivo puede ser generado con una herramienta como `Mockaroo` en donde, al momento de crear el _schema_, se especifica las características de cada uno de los campos y la cantidad de registros que tendrá el archivo. Luego de esto, se debe guardar el archivo en la carpeta `cypress/fixtures`.
+El archivo puede ser generado con una herramienta como `Mockaroo` en donde, al momento de crear el _schema_, se especifican las características de cada uno de los campos y la cantidad de registros que tendrá el archivo. Luego de esto, se debe guardar el archivo en la carpeta `cypress/fixtures`.
 
 En el método `beforeEach()` del archivo `cy.js` correspondiente se debe hacer el llamado al archivo que contiene los datos.
 ```
@@ -80,12 +80,13 @@ Luego de esto, en cada escenario, se recorre el archivo y se prueba con cada uno
 Esto nos da como resultado, una ejecución por cada registro presente en el archivo.
 
 ## Aleatorio
-Esta estrategia permite, por medio de la librería `faker.js`, generar los datos necesarios de forma aleatoria para los escenarios de pruebas.
+Esta estrategia permite, por medio de la librería `faker.js`, generar los datos necesarios, de forma aleatoria, para los escenarios de pruebas.
 
 #### Ventajas
-* No se requiere almacenamiento en la máquina en la que se ejecutan las pruebas.
+* No se requiere almacenamiento de datos en la máquina en la que se ejecutan las pruebas.
 * Es posible probar con una gran cantidad de datos distintos
 * Facilidad en la instalación y uso de la librería `faker.js`
+* Se puede configurar los campos dependiendo de las restricciones que tenga la aplicación, por ejemplo, formato de email, datos numéricos, cantidad de caracteres, etc.
 
 #### Desventajas
 * Dependencia de librería de terceros. Se pueden presentar cambios en el desarrollo o incluso ser descontinuada.
@@ -168,7 +169,7 @@ Luego de esto, en el método `before()` del archivo `cy.js` correspondiente, se 
   });
 ```
 
-El archivo generado se almacena en la carpeta `cypress/fixtures`. Para posteriormente, en el método `beforeEach()` acceder a dicho archivo que contiene los datos.
+Posteriormente, en el método `beforeEach()` se accede a este archivo que contiene los datos.
 ```
   beforeEach(() => {
     cy.fixture('tagsMockaroo').then((data) => {
